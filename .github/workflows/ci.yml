@@ -1,0 +1,28 @@
+name: Continuous Integration
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{github.workflow}}-${{github.ref}}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    container:
+      image: ros:rolling-ros-base
+
+    steps:
+    - name: Check out main project
+      uses: actions/checkout@v7
+      with:
+        path: src/
+
+    - name: Build main project
+      run: |
+        . /opt/ros/rolling/setup.sh
+        colcon build
