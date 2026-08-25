@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>spacenav_device</name>
+  <name>spnav_teleop</name>
   <version>0.0.0</version>
   <description>Streaming device for 3Dconnexion SpaceNavigator 6DOF joystick.</description>
   <maintainer email="mercerebo1@gmail.com">Mercedes Rebollo</maintainer>

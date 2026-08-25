@@ -10,7 +10,7 @@ The structure and functionality of the program are detailed below:
 
 ### 1. Required Libraries
 
-- **spacenav_device.hpp**: Contains the declaration of the `SpacenavSubscriber` class.
+- **spnav_teleop.hpp**: Contains the declaration of the `SpacenavSubscriber` class.
 - **ICartesianControl.h**: Interface for Cartesian control provided by the RoboticsLab `kinematics-dynamics` library.
 - **geometry_msgs**: Standard ROS messages for points, vectors, and positions.
 - **std_msgs**: Standard ROS messages for sharing basic data.

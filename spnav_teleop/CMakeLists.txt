@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.19)
-project(spacenav_device)
+project(spnav_teleop)
 
 # Default to C++14
 if(NOT CMAKE_CXX_STANDARD)
@@ -23,16 +23,16 @@ find_package(tf2 REQUIRED)
 # find_package(tf2_geometry_msgs REQUIRED)
 find_package(rl_cartesian_control_msgs REQUIRED)
 
-add_executable(spacenav_device src/spacenav_device.cpp)
+add_executable(spnav_teleop src/spnav_teleop.cpp)
 
-target_link_libraries(spacenav_device PUBLIC rclcpp::rclcpp
-                                             sensor_msgs::sensor_msgs__rosidl_typesupport_cpp
-                                             geometry_msgs::geometry_msgs__rosidl_typesupport_cpp
-                                             rl_cartesian_control_msgs::rl_cartesian_control_msgs__rosidl_typesupport_cpp
-                                             tf2::tf2)
+target_link_libraries(spnav_teleop PUBLIC rclcpp::rclcpp
+                                          sensor_msgs::sensor_msgs__rosidl_typesupport_cpp
+                                          geometry_msgs::geometry_msgs__rosidl_typesupport_cpp
+                                          rl_cartesian_control_msgs::rl_cartesian_control_msgs__rosidl_typesupport_cpp
+                                          tf2::tf2)
 
 install(TARGETS
-  spacenav_device
+  spnav_teleop
   DESTINATION lib/${PROJECT_NAME})
 
 ament_package()

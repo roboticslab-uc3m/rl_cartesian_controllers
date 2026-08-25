@@ -1,6 +1,6 @@
 // -*- mode:C++; tab-width:4; c-basic-offset:4; indent-tabs-mode:nil -*-
 
-#include "spacenav_device.hpp"
+#include "spnav_teleop.hpp"
 
 #include <cmath> // std::isfinite
 
@@ -44,7 +44,7 @@ namespace
     }
 }
 
-SpacenavSubscriber::SpacenavSubscriber() : Node("spacenav_device")
+SpacenavSubscriber::SpacenavSubscriber() : Node("spnav_teleop")
 {
     using ss = SpacenavSubscriber;
 
