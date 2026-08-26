@@ -12,7 +12,8 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   srv/Inv.srv
   srv/MoveV.srv
   srv/Tool.srv
-  action/Trajectory.action
+  action/JointTrajectory.action
+  action/PoseTrajectory.action
   DEPENDENCIES std_msgs geometry_msgs
 )
 

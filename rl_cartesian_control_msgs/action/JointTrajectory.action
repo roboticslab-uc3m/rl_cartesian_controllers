@@ -1,0 +1,7 @@
+float64[] position
+---
+bool success
+float64 duration
+float32 progress
+---
+float32 progress

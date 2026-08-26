@@ -2,7 +2,7 @@ int8 JOINT=0
 int8 LINEAR=1
 
 int8 type
-geometry_msgs/Pose x
+geometry_msgs/Pose pose
 ---
 bool success
 float64 duration
