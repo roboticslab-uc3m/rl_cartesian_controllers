@@ -1,4 +1,4 @@
 geometry_msgs/Pose x
 ---
-std_msgs/Float64MultiArray q
+float64[] q
 bool success
