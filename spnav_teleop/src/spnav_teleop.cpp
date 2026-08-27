@@ -104,7 +104,7 @@ SpacenavSubscriber::SpacenavSubscriber() : Node("spnav_teleop")
     publisher_spnav_wrench_ = create_publisher<geometry_msgs::msg::Wrench>(prefix + "/command/wrench", 10);
 
     // Gripper client
-    client_spnav_gripper_ = create_client<rl_cartesian_control_msgs::srv::Act>(prefix + "/actuate_tool");
+    client_spnav_gripper_ = create_client<rl_cartesian_control_msgs::srv::ActuateTool>(prefix + "/actuate_tool");
 
     // Parameters validation with exceptions to avoid runtime errors
     if (streaming_msg_ == "twist" && !set_preset_streaming_cmd("twist"))
@@ -137,7 +137,7 @@ SpacenavSubscriber::SpacenavSubscriber() : Node("spnav_teleop")
 
 void SpacenavSubscriber::spnav_callback(sensor_msgs::msg::Joy::ConstSharedPtr msg)
 {
-    using Act = rl_cartesian_control_msgs::srv::Act::Request;
+    using Act = rl_cartesian_control_msgs::srv::ActuateTool::Request;
 
     std::vector<float> a = msg->axes;
     std::vector<int> b = msg->buttons;
@@ -147,7 +147,7 @@ void SpacenavSubscriber::spnav_callback(sensor_msgs::msg::Joy::ConstSharedPtr ms
         if (gripper_state_ != Act::CLOSE)
         {
             Act request;
-            request.cmd = Act::CLOSE;
+            request.command = Act::CLOSE;
             client_spnav_gripper_->async_send_request(std::make_shared<Act>(request));
         }
 
@@ -158,7 +158,7 @@ void SpacenavSubscriber::spnav_callback(sensor_msgs::msg::Joy::ConstSharedPtr ms
         if (gripper_state_ != Act::OPEN)
         {
             Act request;
-            request.cmd = Act::OPEN;
+            request.command = Act::OPEN;
             client_spnav_gripper_->async_send_request(std::make_shared<Act>(request));
         }
 
@@ -169,7 +169,7 @@ void SpacenavSubscriber::spnav_callback(sensor_msgs::msg::Joy::ConstSharedPtr ms
         if (gripper_state_ != Act::STOP)
         {
             Act request;
-            request.cmd = Act::STOP;
+            request.command = Act::STOP;
             client_spnav_gripper_->async_send_request(std::make_shared<Act>(request));
             gripper_state_ = Act::STOP;
         }

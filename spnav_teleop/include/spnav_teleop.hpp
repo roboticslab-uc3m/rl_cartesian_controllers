@@ -16,7 +16,7 @@
 #include <tf2/LinearMath/Quaternion.hpp>
 #include <tf2/LinearMath/Vector3.hpp>
 
-#include <rl_cartesian_control_msgs/srv/act.hpp>
+#include <rl_cartesian_control_msgs/srv/actuate_tool.hpp>
 
 using SetParameters = rcl_interfaces::srv::SetParameters;
 using Parameter = rcl_interfaces::msg::Parameter;
@@ -47,7 +47,7 @@ private:
     rclcpp::Publisher<geometry_msgs::msg::Pose>::SharedPtr publisher_spnav_pose_;
     rclcpp::Publisher<geometry_msgs::msg::Wrench>::SharedPtr publisher_spnav_wrench_;
 
-    rclcpp::Client<rl_cartesian_control_msgs::srv::Act>::SharedPtr client_spnav_gripper_;
+    rclcpp::Client<rl_cartesian_control_msgs::srv::ActuateTool>::SharedPtr client_spnav_gripper_;
 
     rclcpp::node_interfaces::OnSetParametersCallbackHandle::SharedPtr callback_handle_;
     rclcpp::Client<SetParameters>::SharedPtr client_param_;
@@ -74,5 +74,5 @@ private:
     double scale_ {0.0};
     std::string streaming_msg_;
 
-    std::int8_t gripper_state_ {rl_cartesian_control_msgs::srv::Act::Request::NONE};
+    std::int8_t gripper_state_ {rl_cartesian_control_msgs::srv::ActuateTool::Request::NONE};
 };
