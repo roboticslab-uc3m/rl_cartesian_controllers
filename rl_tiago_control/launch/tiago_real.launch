@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<launch>
+    <rosparam file="$(find rl_tiago_control)/config/tiago_motions.yaml" command="load" />
+
+    <node name="init_tiago" pkg="rl_tiago_control" type="init.py" output="screen"/>
+
+    <include file="$(find rl_tiago_control)/launch/tiago_controller.launch">
+    </include>
+</launch>

@@ -1,0 +1,24 @@
+<package format="3">
+    <name>rl_tiago_control</name>
+    <version>1.0.0</version>
+    <description>Custom controllers interfacing with TIAGo hardware.</description>
+    <maintainer email="bwmn.peter@gmail.com">Bartek Łukawski</maintainer>
+    <license>LGPLv2.1</license>
+
+    <buildtool_depend>ament_cmake</buildtool_depend>
+
+    <build_depend>ros2_control_cmake</build_depend>
+
+    <depend>generate_parameter_library</depend>
+    <depend>controller_interface</depend>
+    <depend>hardware_interface</depend>
+    <depend>pluginlib</depend>
+    <depend>rclcpp</depend>
+    <depend>orocos_kdl</depend>
+    <depend>kdl_parser</depend>
+    <depend>urdf</depend>
+
+    <export>
+        <build_type>ament_cmake</build_type>
+    </export>
+  </package>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<launch>
+    <arg name="arm" default="both"/>
+
+    <rosparam file="$(find rl_tiago_control)/config/tiago_motions_dual.yaml" command="load" />
+
+    <node name="init_tiago" pkg="rl_tiago_control" type="init.py" output="screen"
+          args="--arm $(arg arm)"/>
+
+    <include file="$(find rl_tiago_control)/launch/tiago_controller_dual.launch"
+             if="$(eval arm == 'left' or arm == 'both')">
+        <arg name="arm" value="left"/>
+    </include>
+
+    <include file="$(find rl_tiago_control)/launch/tiago_controller_dual.launch"
+             if="$(eval arm == 'right' or arm == 'both')">
+        <arg name="arm" value="right"/>
+    </include>
+</launch>
