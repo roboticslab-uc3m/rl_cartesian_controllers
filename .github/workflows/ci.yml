@@ -13,8 +13,21 @@ jobs:
   build:
     name: build
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        ros_distro:
+        - humble
+        - jazzy
+        - rolling
+
     container:
-      image: ros:rolling-ros-base
+      image: ros:${{matrix.ros_distro}}-ros-base
+
+    defaults:
+      run:
+        shell: env BASH_ENV=/opt/ros/${{ matrix.ros_distro }}/setup.bash bash -e {0}
 
     steps:
     - name: Check out main project
@@ -23,13 +36,10 @@ jobs:
         path: src/
 
     - name: Install dependencies
-      run: |
-        . /opt/ros/rolling/setup.sh
-        apt-get update && \
-        rosdep update --rosdistro=$ROS_DISTRO && \
+      run: >
+        apt-get update &&
+        rosdep update --rosdistro=$ROS_DISTRO &&
         rosdep install --from-paths src --ignore-src -r -y
 
     - name: Build main project
-      run: |
-        . /opt/ros/rolling/setup.sh
-        colcon build
+      run: colcon build
