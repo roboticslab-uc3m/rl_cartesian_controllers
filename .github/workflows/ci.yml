@@ -22,6 +22,13 @@ jobs:
       with:
         path: src/
 
+    - name: Install dependencies
+      run: |
+        . /opt/ros/rolling/setup.sh
+        apt-get update && \
+        rosdep update --rosdistro=$ROS_DISTRO && \
+        rosdep install --from-paths src --ignore-src -r -y
+
     - name: Build main project
       run: |
         . /opt/ros/rolling/setup.sh
