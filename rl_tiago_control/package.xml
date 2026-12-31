@@ -14,9 +14,10 @@
     <depend>hardware_interface</depend>
     <depend>pluginlib</depend>
     <depend>rclcpp</depend>
-    <depend>orocos_kdl</depend>
+    <depend>orocos_kdl_vendor</depend>
     <depend>kdl_parser</depend>
     <depend>urdf</depend>
+    <depend>rl_cartesian_control_msgs</depend>
 
     <export>
         <build_type>ament_cmake</build_type>
