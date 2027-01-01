@@ -36,7 +36,7 @@ controller_interface::CallbackReturn TiagoController::on_init()
   }
   catch (const std::exception & e)
   {
-    std::fprintf(stderr, "Exception thrown during init stage with message: %s \n", e.what());
+    RCLCPP_ERROR(get_node()->get_logger(), "Exception thrown during init stage with message: %s \n", e.what());
     return controller_interface::CallbackReturn::ERROR;
   }
 

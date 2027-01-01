@@ -1,7 +1,0 @@
-<launch>
-    <rosparam command="load" file="$(find rl_tiago_control)/config/tiago_controller.yaml"/>
-
-    <node name="tiago_controller_spawner"
-          pkg="controller_manager" type="spawner" output="screen"
-          args="--stopped tiago_controller"/>
-</launch>

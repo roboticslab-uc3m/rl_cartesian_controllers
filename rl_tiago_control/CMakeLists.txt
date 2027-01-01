@@ -16,7 +16,7 @@ find_package(orocos_kdl REQUIRED)
 generate_parameter_library(${PROJECT_NAME}_parameters
                            src/${PROJECT_NAME}_parameters.yaml)
 
-add_library(${PROJECT_NAME} src/${PROJECT_NAME}.cpp)
+add_library(${PROJECT_NAME} SHARED src/${PROJECT_NAME}.cpp)
 
 target_include_directories(${PROJECT_NAME} PUBLIC
                            include
@@ -45,7 +45,7 @@ install(DIRECTORY config launch
 
 install(PROGRAMS scripts/init_tiago.py
                  scripts/stop_tiago.py
-        DESTINATION bin)
+        DESTINATION lib/${PROJECT_NAME})
 
 install(FILES rl_tiago_control_plugin.xml
         DESTINATION share/${PROJECT_NAME})

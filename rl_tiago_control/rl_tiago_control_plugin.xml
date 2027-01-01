@@ -1,5 +1,5 @@
 <library path="rl_tiago_control">
-    <class name="rl_tiago_control/TiagoController"
+    <class name="rl_tiago_control/TiagoControllerPlugin"
            type="roboticslab::TiagoController"
            base_class_type="controller_interface::ControllerInterface" />
 </library>

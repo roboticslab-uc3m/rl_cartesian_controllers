@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+  <arg name="arm"/>
+
+  <node pkg="controller_manager"
+        exec="spawner"
+        name="tiago_controller_spawner_left"
+        output="screen"
+        if="$(eval '$(var arm) == &quot;left&quot; or $(var arm) == &quot;both&quot;')"
+        args="--inactive tiago_controller_left --param-file $(find-pkg-share rl_tiago_control)/config/tiago_controller_dual_left.yaml"/>
+
+  <node pkg="controller_manager"
+        exec="spawner"
+        name="tiago_controller_spawner_right"
+        output="screen"
+        if="$(eval '$(var arm) == &quot;right&quot; or $(var arm) == &quot;both&quot;')"
+        args="--inactive tiago_controller_right --param-file $(find-pkg-share rl_tiago_control)/config/tiago_controller_dual_right.yaml"/>
+</launch>
