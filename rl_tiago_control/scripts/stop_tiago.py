@@ -34,7 +34,7 @@ if __name__ == "__main__":
   controllers = manager_list()
 
   start_controllers = default_controllers
-  stop_controllers = [c.name for c in controllers.controller if c.name.startswith("tiago_controller") and c.state == "running"]
+  stop_controllers = [c.name for c in controllers.controller if c.name.startswith("rl_tiago_controller") and c.state == "running"]
 
   rospy.loginfo("Switching controllers...")
 

@@ -31,7 +31,7 @@ controller_interface::CallbackReturn TiagoController::on_init()
   try
   {
     // Create the parameter listener and get the parameters
-    param_listener = std::make_shared<tiago_controller::ParamListener>(get_node());
+    param_listener = std::make_shared<rl_tiago_controller::ParamListener>(get_node());
     params = param_listener->get_params();
   }
   catch (const std::exception & e)

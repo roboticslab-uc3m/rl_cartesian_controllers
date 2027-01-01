@@ -23,22 +23,22 @@ if __name__ == "__main__":
       limb = "left arm"
       motion_name = "extend_left"
       default_controllers = ["arm_left_controller", "gripper_left_controller"]
-      rl_controllers = ["tiago_controller_left"]
+      rl_controllers = ["rl_tiago_controller_left"]
     elif args.arm == "right":
       limb = "right arm"
       motion_name = "extend_right"
       default_controllers = ["arm_right_controller", "gripper_right_controller"]
-      rl_controllers = ["tiago_controller_right"]
+      rl_controllers = ["rl_tiago_controller_right"]
     elif args.arm == "both":
       limb = "both arms"
       motion_name = "extend"
       default_controllers = ["arm_left_controller", "gripper_left_controller", "arm_right_controller", "gripper_right_controller"]
-      rl_controllers = ["tiago_controller_left", "tiago_controller_right"]
+      rl_controllers = ["rl_tiago_controller_left", "rl_tiago_controller_right"]
   else: # TIAGo
     limb = "arm"
     motion_name = "extend"
     default_controllers = ["arm_controller", "gripper_controller"]
-    rl_controllers = ["tiago_controller"]
+    rl_controllers = ["rl_tiago_controller"]
 
   rospy.loginfo("Waiting for play_motion...")
   client = actionlib.SimpleActionClient("/play_motion", PlayMotionAction)

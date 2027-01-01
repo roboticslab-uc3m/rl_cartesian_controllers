@@ -2,7 +2,7 @@
 <launch>
   <node pkg="controller_manager"
         exec="spawner"
-        name="tiago_controller_spawner"
+        name="rl_tiago_controller_spawner"
         output="screen"
-        args="--inactive tiago_controller --param-file $(find-pkg-share rl_tiago_control)/config/tiago_controller.yaml"/>
+        args="--inactive rl_tiago_controller --param-file $(find-pkg-share rl_tiago_control)/config/tiago_controller.yaml"/>
 </launch>

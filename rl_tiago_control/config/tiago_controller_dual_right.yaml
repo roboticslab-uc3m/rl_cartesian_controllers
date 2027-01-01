@@ -1,4 +1,4 @@
-tiago_controller_right:
+rl_tiago_controller_right:
   ros__parameters:
     type: "rl_tiago_control/TiagoControllerPlugin"
     arm_joint_names:
