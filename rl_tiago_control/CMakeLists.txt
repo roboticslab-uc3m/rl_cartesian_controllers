@@ -35,7 +35,6 @@ target_link_libraries(${PROJECT_NAME} PUBLIC
 pluginlib_export_plugin_description_file(controller_interface ${PROJECT_NAME}_plugin.xml)
 
 install(TARGETS ${PROJECT_NAME}
-                ${PROJECT_NAME}_parameters
         ARCHIVE DESTINATION lib
         LIBRARY DESTINATION lib
         RUNTIME DESTINATION bin)

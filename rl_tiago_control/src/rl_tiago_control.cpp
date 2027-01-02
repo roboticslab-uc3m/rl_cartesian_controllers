@@ -65,8 +65,6 @@ controller_interface::CallbackReturn TiagoController::on_init()
     return controller_interface::CallbackReturn::ERROR;
   }
 
-  KDL::Chain chain;
-
   if (!tree.getChain(params.start_link, params.end_link, chain))
   {
     RCLCPP_ERROR(get_node()->get_logger(), "Failed to get chain from KDL tree");
@@ -145,7 +143,7 @@ controller_interface::CallbackReturn TiagoController::on_activate(const rclcpp_l
 {
   std::string out = "Initial arm pose:";
 
-  for (int i = 0; i < state_interfaces_.size(); i++)
+  for (int i = 0; i < params.arm_joint_names.size(); i++)
   {
 #if defined(HARDWARE_INTERFACE_VERSION_GTE) && HARDWARE_INTERFACE_VERSION_GTE(4, 27, 0)
     const auto op = state_interfaces_[i].get_optional();
@@ -184,9 +182,7 @@ controller_interface::return_type TiagoController::update(const rclcpp::Time & t
 {
   KDL::JntArray qdot(params.arm_joint_names.size());
 
-  KDL::Twist tw;
-  tw.vel = {joy_axes[0], joy_axes[1], joy_axes[2]};
-  tw.rot = {joy_axes[3], joy_axes[4], joy_axes[5]};
+  KDL::Twist tw; // TODO
 
   if (!checkReturnCode(ik_solver_vel->CartToJnt(q, tw, qdot)))
   {
@@ -202,8 +198,8 @@ controller_interface::return_type TiagoController::update(const rclcpp::Time & t
     if (q_temp(i) < arm_joint_limits[i].first || q_temp(i) > arm_joint_limits[i].second)
     {
       RCLCPP_WARN_STREAM_THROTTLE(get_node()->get_logger(), *get_node()->get_clock(), UPDATE_LOG_THROTTLE,
-      "Joint " << i << " out of limits: " << q_temp(i) <<
-      " not in [" << arm_joint_limits[i].first << ", " << arm_joint_limits[i].second << "]");
+                                  "Joint " << i << " out of limits: " << q_temp(i) <<
+                                  " not in [" << arm_joint_limits[i].first << ", " << arm_joint_limits[i].second << "]");
 
       return controller_interface::return_type::ERROR;
     }
@@ -231,7 +227,7 @@ controller_interface::return_type TiagoController::update(const rclcpp::Time & t
 #endif
   }
 
-  if (joy_buttons[0])
+  if (false) // TODO: handle gripper opening
   {
     for (int i = params.arm_joint_names.size(); i < params.gripper_joint_names.size(); i++)
     {
@@ -249,7 +245,7 @@ controller_interface::return_type TiagoController::update(const rclcpp::Time & t
 #endif
     }
   }
-  else if (joy_buttons[1])
+  else if (false) // TODO: handle gripper closing
   {
     for (int i = params.arm_joint_names.size(); i < params.gripper_joint_names.size(); i++)
     {
@@ -284,7 +280,7 @@ bool TiagoController::checkReturnCode(int ret)
     case KDL::SolverI::E_NOERROR:
       return true;
     default:
-      RCLCPP_WARN_THROTTLE(get_node()->get_logger(), *get_node()->get_clock(), UPDATE_LOG_THROTTLE, "Convergence issue: unknown error");
+      RCLCPP_WARN_THROTTLE(get_node()->get_logger(), *get_node()->get_clock(), UPDATE_LOG_THROTTLE, ik_solver_vel->strError(ret));
       return false;
   }
 }

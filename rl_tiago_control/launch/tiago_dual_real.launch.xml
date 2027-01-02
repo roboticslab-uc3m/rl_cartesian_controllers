@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <launch>
-  <arg name="arm" default="both"/>
+  <arg name="arm" default="both">
+    <choice value="both"/>
+    <choice value="left"/>
+    <choice value="right"/>
+  </arg>
 
-  <node pkg="rl_tiago_control"
-        exec="init_tiago.py"
-        name="init_tiago"
-        output="screen"
-        args="--arm $(var arm)">
+  <node pkg="rl_tiago_control" exec="init_tiago.py" name="init_tiago" output="screen" args="--arm $(var arm)">
     <param from="$(find-pkg-share rl_tiago_control)/config/tiago_motions_dual.yaml"/>
   </node>
 

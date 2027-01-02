@@ -1,7 +1,6 @@
 #ifndef __RL_TIAGO_CONTROL_HPP__
 #define __RL_TIAGO_CONTROL_HPP__
 
-#include <array>
 #include <memory> // std::unique_ptr
 #include <utility> // std::pair
 #include <vector>
@@ -40,12 +39,9 @@ private:
   rl_tiago_controller::Params params;
 
   std::vector<std::pair<double, double>> arm_joint_limits;
-
-  std::array<float, 6> joy_axes;
-  std::array<int, 2> joy_buttons;
-
   std::unique_ptr<KDL::ChainIkSolverVel> ik_solver_vel;
 
+  KDL::Chain chain;
   KDL::JntArray q;
 };
 

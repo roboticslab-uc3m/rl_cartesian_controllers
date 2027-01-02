@@ -22,10 +22,7 @@
     <arg name="extra_gazebo_args" value="$(var extra_gazebo_args)"/>
   </include>
 
-  <node pkg="rl_tiago_control"
-        exec="init_tiago.py"
-        name="init_tiago"
-        output="screen">
+  <node pkg="rl_tiago_control" exec="init_tiago.py" name="init_tiago" output="screen">
     <param from="$(find-pkg-share rl_tiago_control)/config/tiago_motions.yaml"/>
   </node>
 

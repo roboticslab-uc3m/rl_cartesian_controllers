@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <launch>
-  <node pkg="rl_tiago_control"
-        exec="init_tiago.py"
-        name="init_tiago"
-        output="screen">
+  <node pkg="rl_tiago_control" exec="init_tiago.py" name="init_tiago" output="screen">
     <param from="$(find-pkg-share rl_tiago_control)/config/tiago_motions.yaml"/>
   </node>
 

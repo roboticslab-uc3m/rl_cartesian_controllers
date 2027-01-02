@@ -12,7 +12,11 @@
   </arg>
   <arg name="extra_gazebo_args" default=""/>
   <arg name="base_type" default="pmb2"/>
-  <arg name="arm" default="both"/>
+  <arg name="arm" default="both">
+    <choice value="both"/>
+    <choice value="left"/>
+    <choice value="right"/>
+  </arg>
 
   <include file="$(find-pkg-share tiago_dual_gazebo)/launch/tiago_dual_gazebo.launch.py">
     <arg name="end_effector_left" value="$(var end_effector_left)"/>
@@ -25,11 +29,7 @@
     <arg name="extra_gazebo_args" value="$(var extra_gazebo_args)"/>
   </include>
 
-  <node pkg="rl_tiago_control"
-        exec="init_tiago.py"
-        name="init_tiago"
-        output="screen"
-        args="--arm $(var arm)">
+  <node pkg="rl_tiago_control" exec="init_tiago.py" name="init_tiago" output="screen" args="--arm $(var arm)">
     <param from="$(find-pkg-share rl_tiago_control)/config/tiago_motions_dual.yaml"/>
   </node>
 

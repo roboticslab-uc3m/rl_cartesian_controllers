@@ -18,6 +18,10 @@
     <depend>kdl_parser</depend>
     <depend>urdf</depend>
     <depend>rl_cartesian_control_msgs</depend>
+    <depend>rclpy</depend>
+    <depend>play_motion2_msgs</depend>
+    <depend>controller_manager_msgs</depend>
+    <depend>sensors_msgs</depend>
 
     <export>
         <build_type>ament_cmake</build_type>
